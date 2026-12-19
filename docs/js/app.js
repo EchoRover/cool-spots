@@ -114,7 +114,7 @@ async function main() {
   const years = data.meta.summers;
   const slider = $("year");
   slider.max = years.length - 1;
-  let mode = "heat";
+  let mode = "verdict";
   let year = 0;
   let timer = null;
   const hall = hallCodeFromUrl();
@@ -140,15 +140,12 @@ async function main() {
       $("sheet-note").textContent = t("note_verdict");
     }
     slider.value = year;
-    slider.disabled = mode !== "heat";
+    document.querySelector(".years").hidden = mode !== "heat";
     ticks();
     renderKey(mode);
   }
 
-  // The opening time-lapse must not take the map back from someone who has already used it.
-  let intro = null;
   function stop() {
-    clearTimeout(intro);
     clearInterval(timer);
     timer = null;
     $("play").setAttribute("aria-pressed", "false");
@@ -215,7 +212,6 @@ async function main() {
     if (window.innerWidth < 980) document.querySelector(".chart").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("map").addEventListener("click", async (event) => {
-    clearTimeout(intro);
     const index = map.pick(event);
     const v = showResult(data, index);
     map.mark(v || (index >= 0 && data.water[index]) ? index : -1);
@@ -239,7 +235,6 @@ async function main() {
   drawSteps($("steps"), data);
   $("found-p").textContent = foundText(data);
   render();
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !hall) intro = setTimeout(play, 600);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 

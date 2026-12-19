@@ -52,7 +52,7 @@ So the first question for every nursery and outplant site is simple: does the se
 4. **Show the 5 coolest sites.** One press marks five places about 1 km across where every cell is a good spot, at least 3 km apart, with coordinates. The planting team can download every good cell as a CSV file.
 5. **Hall mode.** A big screen shows a QR code. Everyone in the room plants a coral from their phone, and the screen counts how many made it.
 
-**Try it in 2 minutes:** open the link, press *Play 2013 to 2026*, switch to *Where to plant now*, then tap the sea near the plant and then far offshore.
+**Try it in 2 minutes:** open the link, tap the sea near the plant and then far offshore, then switch to *Summer heat by year* and press *Play 2013 to 2026*.
 
 ## Testable claims
 
