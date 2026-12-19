@@ -176,6 +176,17 @@ async function main() {
     document.querySelectorAll("[data-mode]").forEach((o) => o.setAttribute("aria-checked", String(o.dataset.mode === next)));
     render();
   }
+  // The answer shows right under the map, so the page never has to scroll by itself.
+  function answerUnderMap(index) {
+    const answer = document.createElement("b");
+    answer.textContent = $("verdict").textContent;
+    $("sheet-note").replaceChildren(answer);
+    if (index < 0 || !data.water[index]) return;
+    const more = document.createElement("a");
+    more.href = "#result";
+    more.textContent = t("see_why");
+    $("sheet-note").append(" ", $("why").textContent, " ", more);
+  }
   let sites = [];
   function listSites() {
     $("sites-list").replaceChildren(...sites.map((s, i) => {
@@ -194,7 +205,7 @@ async function main() {
       b.addEventListener("click", () => {
         showResult(data, s.index);
         map.mark(s.index);
-        $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        answerUnderMap(s.index);
       });
       li.append(b);
       return li;
@@ -209,18 +220,18 @@ async function main() {
     map.showSites(sites);
     listSites();
     $("sites").hidden = false;
-    if (window.innerWidth < 980) document.querySelector(".chart").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("map").addEventListener("click", async (event) => {
     const index = map.pick(event);
     const v = showResult(data, index);
     map.mark(v || (index >= 0 && data.water[index]) ? index : -1);
-    if (window.innerWidth < 980) $("plant").scrollIntoView({ behavior: "smooth", block: "start" });
+    answerUnderMap(index);
     if (hall && v && Date.now() - lastSent > 2500) {
       lastSent = Date.now();
       const status = $("hall-status");
       status.hidden = false;
       status.textContent = (await sendPlanting(hall, { index, verdict: v })) ? t("hall_sent") : t("hall_fail");
+      $("sheet-note").append(" ", status.textContent);
     }
   });
   document.querySelectorAll("[data-lang-toggle]").forEach((b) => b.addEventListener("click", toggleLanguage));
