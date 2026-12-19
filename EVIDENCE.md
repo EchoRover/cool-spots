@@ -53,6 +53,8 @@ Chart: the evidence page draws every pass and the median for each period: https:
 
 - **What confused them:** some did not know how to start or where to get the information. After watching the demo video they understood it.
 - **What we changed the same evening:** a "How to use it" line and a link to the demo now sit at the top of the page, above the map.
+- **One friend opened the new version with no demo (reported by Paul, about 22:30):** confused at first ("what the hell happened here?"), then understood it after about a minute. Paul described the first view as "sensory overload".
+- **What we changed after that:** the page no longer starts with a moving time-lapse. It opens on a still map of where to plant, with one instruction: tap the sea. The years are one button away. We have not tested this last version with a new person.
 
 **Planned test with people who know the sea:** not run by 19 Dec. The plan: 2-3 people who know the sea here (marine science students, divers or fishermen), each asked to "pick three spots to plant a coral nursery" on a phone, timed, with what they understood and what confused them. Results go in `records/` and in this table.
 

@@ -5,7 +5,7 @@ A map that shows where new corals can live on the Barakah coast, from thirteen s
 ## See it working
 
 - **Video, 33 seconds:** [docs/media/demo.mp4](https://echorover.github.io/cool-spots/media/demo.mp4). A Galaxy S24 FE plays the summers, plants one coral in water that is too warm and one in a good spot, and the hall screen counts both.
-- **Try it, 1 minute:** open <https://echorover.github.io/cool-spots/>, let the summers play, press "Where to plant now", then tap the sea near the plant and again far offshore.
+- **Try it, 1 minute:** open <https://echorover.github.io/cool-spots/>, tap the sea near the plant and again far offshore, then press "Summer heat by year" and play the summers.
 - **For the planting team:** press "Show the 5 coolest sites" for coordinates, or download every good cell as a CSV file.
 - **Hall mode:** open <https://echorover.github.io/cool-spots/hall.html> on a laptop, scan the code with a phone and tap the sea.
 
